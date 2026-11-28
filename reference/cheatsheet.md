@@ -316,6 +316,6 @@ aws ec2 describe-instances --filters "Name=tag:Project,Values=ivolve" \
 
 <div align="center">
 
-**[Error decoder](errors.md)** · **[Back to the course](../README.md)**
+**[Error decoder](errors.md)** · **[Back to the course](../GUIDE.md)**
 
 </div>

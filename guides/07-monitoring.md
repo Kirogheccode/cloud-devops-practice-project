@@ -362,6 +362,6 @@ All empty. **Check your billing dashboard tomorrow** to be certain.
 
 <div align="center">
 
-**[← Back to the course](../README.md)** · **[Progress tracker](../PROGRESS.md)**
+**[← Back to the course](../GUIDE.md)** · **[Progress tracker](../PROGRESS.md)**
 
 </div>
