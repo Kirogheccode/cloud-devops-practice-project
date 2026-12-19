@@ -5,11 +5,15 @@ guides/
 # tfvars carry account identifiers and secrets.
 # (.terraform.lock.hcl is intentionally NOT ignored so provider versions stay pinned.)
 **/.terraform/
+.terraform.tfstate.lock.info
 *.tfstate
 *.tfstate.*
 *.tfvars
 !*.tfvars.example
 backend.hcl
+!backend.hcl.example
+*.tfplan
+plan.out
 crash.log
 
 # Credentials and keys, in every form this project mentions them.
@@ -22,17 +26,28 @@ kubeconfig
 *.kubeconfig
 vault-password*
 .vault_pass*
+!.vault_pass.example
 
 # Ansible runtime noise.
 *.retry
 ansible.log
+.ansible/
 .ansible_facts/
 .ansible_inventory_cache
 
-# Build output.
+# Build output and local dev artifacts.
 node_modules/
+npm-debug.log*
 __pycache__/
+*.py[cod]
+.venv/
 target/
+
+# CI security scan output (Trivy / SonarQube).
+trivy-*.json
+trivy-*.txt
+.scannerwork/
+.sonar/
 
 # Local noise.
 .DS_Store
