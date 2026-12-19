@@ -4,4 +4,4 @@ I use this repository to work through Waleed Darwesh's Cloud DevOps Guided Capst
 
 ## Course materials
 
-The original course introduction and module map are in [GUIDE.md](GUIDE.md). Individual walkthroughs are in [guides/](guides/).
+The original course introduction and module map are in [docs/GUIDE.md](docs/GUIDE.md). Individual walkthroughs are available in the upstream [guides/](https://github.com/Waleeddarwesh/CloudDevOpsProject-Guided/tree/main/guides) directory.
