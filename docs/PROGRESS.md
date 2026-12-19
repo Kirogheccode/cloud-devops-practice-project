@@ -19,7 +19,7 @@ Tick these off as you go. Each checkpoint has a **verification command** — do 
 - [X] EC2 key pair created · `ls ~/.ssh/ivolve-key.pem`
 - [X] Public IP noted · `curl -s https://checkip.amazonaws.com`
 - [X] GitHub fine-grained PAT created (Contents: read+write)
-- [X] Application source cloned into `workspace/src/`
+- [X] Application source cloned into `src/`
 
 **Checkpoint:** all seven tools report a version.
 
@@ -210,7 +210,7 @@ kubectl delete namespace ivolve argocd monitoring --ignore-not-found
 aws elbv2 describe-load-balancers --query 'LoadBalancers[].LoadBalancerName'
 
 # 3 — now destroy
-cd workspace/02-Terraform && terraform destroy
+cd 02-Terraform && terraform destroy
 
 # 4 — clean up what Terraform doesn't own
 aws ec2 delete-key-pair --key-name ivolve-key

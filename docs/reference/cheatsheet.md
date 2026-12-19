@@ -274,7 +274,7 @@ kubectl delete namespace ivolve argocd monitoring --ignore-not-found
 aws elbv2 describe-load-balancers --query 'LoadBalancers[].LoadBalancerName'
 
 # 3 — infrastructure
-cd workspace/02-Terraform && terraform destroy
+cd 02-Terraform && terraform destroy
 
 # 4 — what Terraform doesn't own
 aws ec2 delete-key-pair --key-name ivolve-key

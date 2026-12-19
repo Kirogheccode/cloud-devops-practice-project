@@ -75,14 +75,14 @@ These guides do the opposite. Every module follows the same rhythm:
 
 | # | Module | Build | Time | Cost |
 |:-:|---|---|:---:|:---:|
-| **00** | [Prerequisites](guides/00-prerequisites.md) | Tools, AWS account, SSH key | 45 m | free |
-| **01** | [Docker](guides/01-docker.md) | 3 Dockerfiles + Compose stack | 4 h | free |
-| **02** | [Terraform](guides/02-terraform.md) | VPC · EC2 · EKS · ECR, 4 modules | 8 h | 💰 |
-| **03** | [Ansible](guides/03-ansible.md) | Dynamic inventory + 9 roles + Vault | 5 h | — |
-| **04** | [Kubernetes](guides/04-kubernetes.md) | 37 objects, namespace → ingress | 6 h | — |
-| **05** | [Jenkins](guides/05-jenkins.md) | Shared library + 9-stage pipeline | 5 h | — |
-| **06** | [ArgoCD](guides/06-argocd.md) | GitOps reconciliation | 2 h | — |
-| **07** | [Monitoring](guides/07-monitoring.md) | Prometheus · Grafana · Alertmanager | 3 h | — |
+| **00** | [Prerequisites](https://github.com/Waleeddarwesh/CloudDevOpsProject-Guided/blob/main/guides/00-prerequisites.md) | Tools, AWS account, SSH key | 45 m | free |
+| **01** | [Docker](https://github.com/Waleeddarwesh/CloudDevOpsProject-Guided/blob/main/guides/01-docker.md) | 3 Dockerfiles + Compose stack | 4 h | free |
+| **02** | [Terraform](https://github.com/Waleeddarwesh/CloudDevOpsProject-Guided/blob/main/guides/02-terraform.md) | VPC · EC2 · EKS · ECR, 4 modules | 8 h | 💰 |
+| **03** | [Ansible](https://github.com/Waleeddarwesh/CloudDevOpsProject-Guided/blob/main/guides/03-ansible.md) | Dynamic inventory + 9 roles + Vault | 5 h | — |
+| **04** | [Kubernetes](https://github.com/Waleeddarwesh/CloudDevOpsProject-Guided/blob/main/guides/04-kubernetes.md) | 37 objects, namespace → ingress | 6 h | — |
+| **05** | [Jenkins](https://github.com/Waleeddarwesh/CloudDevOpsProject-Guided/blob/main/guides/05-jenkins.md) | Shared library + 9-stage pipeline | 5 h | — |
+| **06** | [ArgoCD](https://github.com/Waleeddarwesh/CloudDevOpsProject-Guided/blob/main/guides/06-argocd.md) | GitOps reconciliation | 2 h | — |
+| **07** | [Monitoring](https://github.com/Waleeddarwesh/CloudDevOpsProject-Guided/blob/main/guides/07-monitoring.md) | Prometheus · Grafana · Alertmanager | 3 h | — |
 
 > ⚠️ **Modules 00 and 01 are free and use no AWS.** Do them first. You'll have a working application on your laptop before spending a cent — and if something breaks later, you'll know it's infrastructure, not code.
 
@@ -115,46 +115,40 @@ aws budgets create-budget --account-id $(aws sts get-caller-identity --query Acc
 **2. Destroy at the end of every session.** You are learning, not running production. Rebuilding takes 20 minutes and reinforces the material:
 
 ```bash
-cd workspace/02-Terraform && terraform destroy
+cd 02-Terraform && terraform destroy
 ```
 
 > 💡 Being *comfortable* destroying and rebuilding infrastructure is itself a core DevOps skill. If tearing down makes you nervous, your automation isn't good enough yet.
 
 ---
 
-## 📂 Your workspace
+## 📂 Repository layout
 
-You'll create files under `workspace/`. It starts empty — that's the point.
+Work directly in the phase directories at the repository root:
 
 ```text
-CloudDevOpsProject-Guided/
+cloud-devops-practice-project/
 │
-├── GUIDE.md                ← you are here
-├── PROGRESS.md             ← tick things off as you go
+├── README.md
+├── LICENSE
+├── .gitignore
 │
-├── guides/                 ← the course
-│   ├── 00-prerequisites.md
-│   ├── 01-docker.md
-│   ├── 02-terraform.md
-│   ├── 03-ansible.md
-│   ├── 04-kubernetes.md
-│   ├── 05-jenkins.md
-│   ├── 06-argocd.md
-│   └── 07-monitoring.md
+├── docs/
+│   ├── GUIDE.md                    ← you are here
+│   ├── PROGRESS.md                 ← tick things off as you go
+│   ├── COMPLETE_STEPS_GUIDE.md
+│   └── reference/
+│       ├── cheatsheet.md           ← commands you'll forget
+│       └── errors.md               ← every error message, decoded
 │
-├── reference/
-│   ├── cheatsheet.md       ← commands you'll forget
-│   └── errors.md           ← every error message, decoded
-│
-└── workspace/              ← YOUR files go here
-    ├── src/                (empty — Module 01 fills it)
-    ├── 01-Docker/          (empty)
-    ├── 02-Terraform/       (empty)
-    ├── 03-Ansible/         (empty)
-    ├── 04-Kubernetes/      (empty)
-    ├── 05-Jenkins/         (empty)
-    ├── 06-ArgoCD/          (empty)
-    └── 07-Monitoring/      (empty)
+├── src/                            ← sample application services
+├── 01-Docker/                      (empty)
+├── 02-Terraform/                   (empty)
+├── 03-Ansible/                     (empty)
+├── 04-Kubernetes/                  (empty)
+├── 05-Jenkins/                     (empty)
+├── 06-ArgoCD/                      (empty)
+└── 07-Monitoring/                  (empty)
 ```
 
 ---
@@ -172,7 +166,6 @@ Typing forces you to read every character. You will notice that `image_tag_mutab
 ### Commit after every checkpoint
 
 ```bash
-cd workspace
 git add .
 git commit -m "module 01: compose stack running locally"
 ```
@@ -219,7 +212,7 @@ In order:
 2. **Check [reference/errors.md](reference/errors.md)** — every error these guides can produce, decoded.
 3. **Diff against the reference:**
    ```bash
-   diff workspace/01-Docker/docker-compose.yml \
+   diff 01-Docker/docker-compose.yml \
         ../CloudDevOpsProject/01-Docker/docker-compose.yml
    ```
 4. **Read the reference file's comments.** Every file in `CloudDevOpsProject/` is heavily commented with *why*, not just *what*.
@@ -255,11 +248,7 @@ Each of those is a real interview question.
 
 ## 🚦 Start here
 
-```bash
-cd guides
-```
-
-Open **[00-prerequisites.md](guides/00-prerequisites.md)**.
+Open **[00-prerequisites.md](https://github.com/Waleeddarwesh/CloudDevOpsProject-Guided/blob/main/guides/00-prerequisites.md)** (from the upstream [guides/](https://github.com/Waleeddarwesh/CloudDevOpsProject-Guided/tree/main/guides) directory, or your local copy).
 
 ---
 
