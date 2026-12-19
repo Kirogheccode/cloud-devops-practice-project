@@ -1,17 +1,10 @@
-# The workspace deliberately has no ignore rule of its own here.
-#
-# It ships empty, so there was nothing to exclude in the first place — and
-# excluding it actively breaks the course. The README asks the reader to commit
-# after every checkpoint and to `git diff` their work against the reference
-# implementation; with `workspace/*/*` ignored, `git add .` stages nothing and
-# says nothing, so that whole working method fails silently.
-#
-# Their work belongs in their history. workspace/.gitignore already keeps the
-# dangerous things out of it — state, tfvars, keys, kubeconfig, vault password.
+# Local-only study guides (kept locally, not pushed to GitHub).
+guides/
 
 # Terraform: provider binaries are hundreds of megabytes, and state and
 # tfvars carry account identifiers and secrets.
-**/.terraform/*
+# (.terraform.lock.hcl is intentionally NOT ignored so provider versions stay pinned.)
+**/.terraform/
 *.tfstate
 *.tfstate.*
 *.tfvars
@@ -29,6 +22,17 @@ kubeconfig
 *.kubeconfig
 vault-password*
 .vault_pass*
+
+# Ansible runtime noise.
+*.retry
+ansible.log
+.ansible_facts/
+.ansible_inventory_cache
+
+# Build output.
+node_modules/
+__pycache__/
+target/
 
 # Local noise.
 .DS_Store
