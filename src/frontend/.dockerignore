@@ -1,0 +1,17 @@
+node_modules/
+npm-debug.log*
+
+.env
+.env.*
+*.pem
+*.key
+
+.git/
+.gitignore
+.dockerignore
+Dockerfile
+*.md
+
+.vscode/
+.idea/
+.DS_Store

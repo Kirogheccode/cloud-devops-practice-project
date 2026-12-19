@@ -1,0 +1,16 @@
+# If you ever run `mvn package` locally, a stale JAR here would be copied
+# into the build context and could shadow the one the build produces.
+target/
+.mvn/
+mvnw
+mvnw.cmd
+
+.env
+*.pem
+*.key
+
+.git/
+.dockerignore
+Dockerfile
+*.md
+*.iml
