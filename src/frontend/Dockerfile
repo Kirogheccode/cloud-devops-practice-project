@@ -3,7 +3,6 @@
 # -----------------------------------------------------------------------------
 # Stage 1 - dependencies
 # -----------------------------------------------------------------------------
-
 FROM node:22-alpine AS deps
 
 WORKDIR /app
@@ -16,7 +15,6 @@ RUN npm install --omit=dev --no-audit --no-fund
 # -----------------------------------------------------------------------------
 # Stage 2 - runtime
 # -----------------------------------------------------------------------------
-
 FROM node:22-alpine AS runtime
 
 LABEL org.opencontainers.image.title="ivolve-frontend" \

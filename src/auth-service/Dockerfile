@@ -3,7 +3,6 @@
 # -----------------------------------------------------------------------------
 # Stage 1 - dependencies
 # -----------------------------------------------------------------------------
-
 FROM python:3.12-slim AS builder
 
 WORKDIR /build
@@ -22,7 +21,6 @@ RUN pip wheel --no-cache-dir --wheel-dir /wheels -r requirements.txt
 # -----------------------------------------------------------------------------
 # Stage 2 - runtime
 # -----------------------------------------------------------------------------
-
 FROM python:3.12-slim AS runtime
 
 ENV PYTHONDONTWRITEBYTECODE=1 \ 
