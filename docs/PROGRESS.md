@@ -27,16 +27,16 @@ Tick these off as you go. Each checkpoint has a **verification command** — do 
 
 ## Module 01 — Docker  *(free, no AWS)*
 
-- [ ] `src/frontend/Dockerfile` — multi-stage, non-root, healthcheck
-- [ ] `src/auth-service/Dockerfile` — wheel build stage, gunicorn
-- [ ] `src/roadmap-service/Dockerfile` — Maven build → JRE runtime
-- [ ] Three `.dockerignore` files
-- [ ] `01-Docker/docker-compose.yml`
-- [ ] `01-Docker/.env.example` + your own `.env`
-- [ ] All four images build · `docker compose build`
-- [ ] Stack starts healthy · `docker compose ps`
-- [ ] **Signed up and logged in at <http://localhost:3000>**
-- [ ] Roadmap page renders 8 topics
+- [X] `src/frontend/Dockerfile` — multi-stage, non-root, healthcheck
+- [X] `src/auth-service/Dockerfile` — wheel build stage, gunicorn
+- [X] `src/roadmap-service/Dockerfile` — Maven build → JRE runtime
+- [X] Three `.dockerignore` files
+- [X] `01-Docker/docker-compose.yml`
+- [X] `01-Docker/.env.example` + your own `.env`
+- [X] All four images build · `docker compose build`
+- [X] Stack starts healthy · `docker compose ps`
+- [X] **Signed up and logged in at <http://localhost:3000>**
+- [X] Roadmap page renders 8 topics
 
 **Checkpoint:**
 ```bash
